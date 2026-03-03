@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🎧 Blog → Podcast AI Studio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+ --pink:#ff2e93;
+ --purple:#7b2ff7;
+ --blue:#4facfe;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:'Poppins',sans-serif;
+ background:linear-gradient(135deg,#000428,#004e92);
+ color:white;
+}
+
+/* HEADER */
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:18px 30px;
+ position:fixed;
+ top:0;
+ width:100%;
+ background:rgba(0,0,0,.45);
+ backdrop-filter:blur(18px);
+ z-index:999;
+ box-shadow:0 0 25px rgba(0,0,0,.5);
+}
+.brand{
+ font-size:22px;
+ font-weight:800;
+}
+
+/* MENU BUTTON */
+.menu-btn{
+ background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+ padding:10px 20px;
+ border-radius:16px;
+ border:none;
+ font-size:15px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+/* SIDEBAR */
+.sidebar{
+ position:fixed;
+ top:0;
+ left:-340px;
+ width:320px;
+ height:100vh;
+ padding:30px;
+ background:rgba(0,0,0,.65);
+ backdrop-filter:blur(20px);
+ transition:.35s ease;
+ z-index:998;
+}
+.sidebar.show{
+ left:0;
+}
+.sidebar h2{
+ margin-top:70px;
+ font-size:22px;
+}
+
+/* OVERLAY */
+.overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.45);
+ display:none;
+}
+.overlay.show{
+ display:block;
+}
+
+/* INPUTS */
+input{
+ width:100%;
+ padding:16px;
+ border-radius:18px;
+ border:none;
+ outline:none;
+ font-size:15px;
+ margin-top:6px;
+}
+
+/* MAIN HERO CONTENT */
+.hero{
+ margin-top:110px;
+ text-align:center;
+}
+
+.hero h1{
+ font-size:38px;
+ font-weight:800;
+ margin-bottom:6px;
+}
+.hero p{
+ font-size:16px;
+ opacity:.9;
+}
+
+/* CARD */
+.container{
+ max-width:850px;
+ margin:30px auto 80px;
+ padding:20px;
+}
+
+.card{
+ background:rgba(255,255,255,.12);
+ backdrop-filter:blur(20px);
+ border-radius:30px;
+ padding:35px;
+ box-shadow:0 25px 60px rgba(0,0,0,.45);
+ animation:fade .6s ease;
+}
+@keyframes fade{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+/* BIG CTA BUTTON */
+button.action{
+ width:100%;
+ padding:18px;
+ border:none;
+ border-radius:20px;
+ font-size:18px;
+ font-weight:800;
+ background:linear-gradient(135deg,#ff2e93,#7b2ff7);
+ color:white;
+ cursor:pointer;
+ box-shadow:0 20px 45px rgba(0,0,0,.55);
+ transition:.3s;
+}
+button.action:hover{
+ transform:scale(1.03);
+}
+
+/* LOADER */
+.loader{
+ width:28px;
+ height:28px;
+ border:4px solid white;
+ border-top:4px solid transparent;
+ border-radius:50%;
+ animation:spin 1s linear infinite;
+ display:inline-block;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* AUDIO PLAYER */
+audio{
+ width:100%;
+ margin-top:15px;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+ .hero h1{font-size:28px}
+ .container{padding:12px}
+ .card{padding:22px}
+ .brand{font-size:18px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+ <div class="brand">🎧 Podcast AI Studio</div>
+ <button class="menu-btn" onclick="toggleMenu()">☰ API Keys</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="sidebar" id="sidebar">
+
+ <h2>🔐 API Keys</h2>
+
+ Firecrawl
+ <input id="firecrawl">
+
+ Gemini
+ <input id="gemini">
+
+ ElevenLabs
+ <input id="eleven">
+
+</div>
+
+<div class="hero">
+ <h1>Convert Blogs Into Professional Podcasts</h1>
+ <p>Paste a blog link — AI will read, script & narrate it like a real host 🎙</p>
+</div>
+
+<div class="container">
+ <div class="card">
+
+  <label>Blog URL</label>
+  <input id="url" placeholder="https://example.com/blog">
+
+  <br><br>
+
+  <button class="action" onclick="generate()">🎤 Generate Podcast</button>
+
+  <div id="status" style="margin-top:12px;font-size:15px;"></div>
+
+  <audio id="audio" controls></audio>
+
+  <div id="script" style="margin-top:16px;font-size:15px;"></div>
+
+ </div>
+</div>
+
+<script>
+
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("show");
+ document.getElementById("overlay").classList.toggle("show");
+}
+
+async function generate(){
+
+ document.getElementById("status").innerHTML =
+ `<div class='loader'></div> Creating your AI podcast…`;
+
+ let res = await fetch("/generate",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+     url:document.getElementById("url").value,
+     firecrawl_key:document.getElementById("firecrawl").value,
+     gemini_key:document.getElementById("gemini").value,
+     elevenlabs_key:document.getElementById("eleven").value
+   })
+ });
+
+ let data = await res.json();
+
+ document.getElementById("status").innerHTML = "✨ Podcast Ready";
+
+ const audioBlob = b64toBlob(data.audio,"audio/mp3");
+ document.getElementById("audio").src =
+   URL.createObjectURL(audioBlob);
+
+ document.getElementById("script").innerHTML =
+ `<h3>📝 Script</h3>${data.script}`;
+}
+
+function b64toBlob(b64Data, contentType){
+ const byteCharacters = atob(b64Data);
+ const byteArray = new Uint8Array(byteCharacters.length);
+ for(let i=0;i<byteCharacters.length;i++)
+   byteArray[i]=byteCharacters.charCodeAt(i);
+ return new Blob([byteArray],{type:contentType});
+}
+
+</script>
+
+</body>
+</html>

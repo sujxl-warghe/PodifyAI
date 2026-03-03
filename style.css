@@ -1,0 +1,102 @@
+/* Background Animation */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(-45deg,#1f1c2c,#928dab,#1f4037,#99f2c8);
+  background-size: 400% 400%;
+  animation: gradientBG 8s ease infinite;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%}
+  50% {background-position: 100% 50%}
+  100% {background-position: 0% 50%}
+}
+
+/* Main Card */
+
+.container {
+  text-align: center;
+  width: 90%;
+  max-width: 650px;
+}
+
+.title {
+  color: white;
+  font-size: 2.3rem;
+  margin-bottom: 18px;
+  text-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  border-radius: 18px;
+  padding: 25px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0px 10px 25px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Textbox */
+textarea {
+  width: 100%;
+  height: 120px;
+  border-radius: 12px;
+  border: none;
+  padding: 12px;
+  font-size: 1rem;
+  outline: none;
+  box-shadow: inset 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Button with Hover Animation */
+button {
+  margin-top: 15px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(45deg,#141E30,#243B55);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0px 5px 20px rgba(0,0,0,0.4);
+}
+
+/* Loader Animation */
+#loader {
+  display: none;
+  margin: 18px auto;
+  border: 5px solid rgba(255,255,255,0.3);
+  border-top: 5px solid white;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* Result Box */
+#resultBox {
+  margin-top: 15px;
+  display: none;
+  text-align: left;
+  color: white;
+}
+
+#resultBox p {
+  background: rgba(0,0,0,0.35);
+  padding: 10px;
+  border-radius: 10px;
+}

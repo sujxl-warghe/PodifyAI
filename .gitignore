@@ -1,0 +1,90 @@
+# Python
+
+**pycache**/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+
+venv/
+env/
+ENV/
+.venv/
+
+# Environment Variables
+
+.env
+.env.*
+*.env
+
+# VS Code
+
+.vscode/
+
+# PyCharm
+
+.idea/
+
+# Mac
+
+.DS_Store
+
+# Windows
+
+Thumbs.db
+
+# Logs
+
+*.log
+
+# SQLite
+
+*.sqlite3
+
+# Distribution / packaging
+
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Uvicorn
+
+uvicorn.log
+
+# Temporary files
+
+*.tmp
+*.temp
+
+# Static generated audio (if saving later)
+
+*.mp3
+*.wav
+
+# Coverage reports
+
+htmlcov/
+.coverage
+.coverage.*
+.cache
+pytest_cache/
+
+# MyPy
+
+.mypy_cache/
+
+# Jupyter
+
+.ipynb_checkpoints/

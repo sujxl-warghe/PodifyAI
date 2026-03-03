@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+requests
+pydantic
+elevenlabs
+google-generativeai
+python-multipart
